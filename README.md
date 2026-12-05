@@ -19,7 +19,7 @@ One script tag or one import. Typing, forms and accessibility keep working.
 
 **F12** · **Ctrl+Shift+I/J/C** · **view source** · **Mac shortcuts** · **blur when open** · **one script tag** · **any framework**
 
-[Quick start](#-quick-start) · [What it does](#-what-it-does) · [Options](#%EF%B8%8F-options) · [Script tag](#-script-tag-options) · [Frameworks](#-frameworks) · [What it cannot do](#-what-it-cannot-do) · [FAQ](#-faq)
+[**Live demo**](https://ckgiri.github.io/noinspect/) · [Quick start](#-quick-start) · [What it does](#-what-it-does) · [Options](#%EF%B8%8F-options) · [Script tag](#-script-tag-options) · [Frameworks](#-frameworks) · [What it cannot do](#-what-it-cannot-do) · [FAQ](#-faq)
 
 </div>
 

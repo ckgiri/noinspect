@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>noinspect: live demo</title>
+    <meta
+      name="description"
+      content="Try noinspect live: F12, Ctrl+Shift+I and view source do nothing, and the page notices open DevTools."
+    />
+    <link rel="icon" href="https://raw.githubusercontent.com/ckgiri/noinspect/main/assets/logo.svg" />
+    <style>
+      :root {
+        --accent: #be123c;
+        --accent-soft: #fff1f2;
+        --text: #0f172a;
+        --muted: #64748b;
+        --line: #e2e8f0;
+        --bg: #f8fafc;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.6 system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+        color: var(--text);
+        background: var(--bg);
+      }
+      header {
+        background: linear-gradient(135deg, #4c0519, #be123c);
+        color: #fff;
+        padding: 40px 20px 32px;
+        text-align: center;
+      }
+      header img {
+        width: 64px;
+        height: 64px;
+      }
+      header h1 {
+        margin: 8px 0 4px;
+        font-size: 40px;
+        letter-spacing: -1px;
+      }
+      header p {
+        margin: 0 auto;
+        max-width: 640px;
+        color: #fecdd3;
+      }
+      header nav {
+        margin-top: 16px;
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      header a {
+        color: #fff;
+        font-weight: 600;
+      }
+      main {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 24px 20px 60px;
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+      @media (max-width: 860px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+      }
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 20px;
+      }
+      .stack > * + * {
+        margin-top: 24px;
+      }
+      h2 {
+        margin: 0 0 12px;
+        font-size: 18px;
+      }
+      label.option {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 6px 0;
+        cursor: pointer;
+      }
+      label.option input {
+        margin-top: 5px;
+        accent-color: var(--accent);
+      }
+      label.option small {
+        display: block;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+      pre {
+        margin: 0;
+        padding: 12px;
+        border-radius: 8px;
+        background: #0f172a;
+        color: #e2e8f0;
+        font:
+          13px/1.5 Consolas,
+          'SFMono-Regular',
+          Menlo,
+          monospace;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .code-title {
+        margin: 16px 0 6px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .status {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .dot {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #16a34a;
+        box-shadow: 0 0 0 6px #dcfce7;
+        flex: none;
+      }
+      .status.open .dot {
+        background: var(--accent);
+        box-shadow: 0 0 0 6px #ffe4e6;
+      }
+      .status strong {
+        font-size: 22px;
+      }
+      .sizes {
+        font:
+          13px/1.5 Consolas,
+          'SFMono-Regular',
+          Menlo,
+          monospace;
+        color: var(--muted);
+        margin-top: 12px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 8px 6px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      kbd {
+        font:
+          13px Consolas,
+          'SFMono-Regular',
+          Menlo,
+          monospace;
+        background: #f1f5f9;
+        border: 1px solid var(--line);
+        border-bottom-width: 2px;
+        border-radius: 5px;
+        padding: 1px 6px;
+        white-space: nowrap;
+      }
+      td.result {
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      td.result.blocked {
+        color: var(--accent);
+      }
+      .try {
+        background: var(--accent-soft);
+        border-radius: 10px;
+        padding: 14px 16px;
+      }
+      .try strong {
+        color: var(--accent);
+      }
+      input[type='text'] {
+        width: 100%;
+        font: inherit;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px 10px;
+      }
+      #log {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        font-size: 14px;
+        max-height: 160px;
+        overflow: auto;
+      }
+      #log li {
+        padding: 4px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      #log li:last-child {
+        border: 0;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .note {
+        font-size: 14px;
+        color: var(--muted);
+      }
+    </style>
+    <script src="noinspect.global.js" data-manual></script>
+  </head>
+  <body>
+    <header>
+      <img src="https://raw.githubusercontent.com/ckgiri/noinspect/main/assets/logo-dark.svg" alt="" />
+      <h1>noinspect</h1>
+      <p>F12, Ctrl+Shift+I and "view source" do nothing on this page, and it notices when DevTools are open.</p>
+      <nav>
+        <a href="https://github.com/ckgiri/noinspect">GitHub</a>
+        <a href="https://www.npmjs.com/package/noinspect">npm</a>
+        <a href="https://github.com/ckgiri/noinspect#readme">Docs</a>
+      </nav>
+    </header>
+
+    <main>
+      <aside class="card">
+        <h2>Options</h2>
+        <form id="options">
+          <label class="option"
+            ><input type="checkbox" name="keys" checked /><span
+              >keys<small>Block F12, Ctrl+Shift+I/J/C, Ctrl+U and the Mac shortcuts</small></span
+            ></label
+          >
+          <label class="option"
+            ><input type="checkbox" name="contextmenu" /><span
+              >contextmenu<small>Block the right-click menu (it has "Inspect")</small></span
+            ></label
+          >
+          <label class="option"
+            ><input type="checkbox" name="blur" checked /><span
+              >blur<small>Blur the page while DevTools are open</small></span
+            ></label
+          >
+          <label class="option"
+            ><input type="checkbox" name="message" checked /><span
+              >message<small>Say "Developer tools are disabled" when a shortcut is blocked</small></span
+            ></label
+          >
+        </form>
+
+        <p class="code-title">With a bundler</p>
+        <pre id="code-js"></pre>
+        <p class="code-title">Or one script tag</p>
+        <pre id="code-html"></pre>
+      </aside>
+
+      <div class="stack">
+        <section class="card">
+          <div class="status" id="status">
+            <span class="dot"></span>
+            <div>
+              <strong id="status-text">DevTools look closed</strong>
+              <div class="muted" id="status-hint">
+                Open them from the browser menu (⋮ or ☰ → More tools → Developer tools), docked to the side or bottom.
+              </div>
+            </div>
+          </div>
+          <div class="sizes" id="sizes"></div>
+        </section>
+
+        <section class="card">
+          <h2>Try the shortcuts</h2>
+          <div class="try"><strong>Try it:</strong> press any of these. Each one is checked live as you press it.</div>
+          <table style="margin-top: 12px">
+            <thead>
+              <tr>
+                <th>Shortcut</th>
+                <th>Opens</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody id="shortcuts"></tbody>
+          </table>
+        </section>
+
+        <section class="card">
+          <h2>Typing still works</h2>
+          <p class="note">Ordinary shortcuts (copy, paste, select all) and typing are never blocked.</p>
+          <input type="text" placeholder="Type here, or copy and paste" aria-label="Try typing" />
+        </section>
+
+        <section class="card">
+          <h2>What was blocked</h2>
+          <ul id="log">
+            <li class="muted">Nothing yet. Press F12.</li>
+          </ul>
+        </section>
+
+        <p class="note">
+          noinspect is a deterrent for casual visitors, not security: DevTools can always be opened from the browser
+          menu, and DevTools in a separate window are not noticed. Never send secrets to the browser.
+        </p>
+      </div>
+    </main>
+
+    <script>
+      const form = document.getElementById('options');
+      const log = document.getElementById('log');
+      const status = document.getElementById('status');
+      const SHORTCUTS = [
+        ['F12', 'DevTools', 'devtools'],
+        ['Ctrl+Shift+I', 'DevTools', 'devtools'],
+        ['Cmd+Option+I', 'DevTools', 'devtools'],
+        ['Ctrl+Shift+J', 'Console', 'console'],
+        ['Cmd+Option+J', 'Console', 'console'],
+        ['Ctrl+Shift+C', 'Inspect element', 'elements'],
+        ['Cmd+Shift+C', 'Inspect element', 'elements'],
+        ['Ctrl+U', 'View source', 'view-source'],
+        ['Cmd+Option+U', 'View source', 'view-source'],
+      ];
+      const LABELS = {
+        devtools: 'DevTools shortcut',
+        console: 'Console shortcut',
+        elements: 'Inspect element shortcut',
+        'view-source': 'View source shortcut',
+        contextmenu: 'Right-click menu',
+      };
+      const rows = {};
+      document.getElementById('shortcuts').innerHTML = SHORTCUTS.map(
+        ([keys, opens]) =>
+          `<tr><td>${keys
+            .split('+')
+            .map((k) => `<kbd>${k}</kbd>`)
+            .join(' + ')}</td><td>${opens}</td><td class="result" data-keys="${keys}">not pressed yet</td></tr>`,
+      ).join('');
+      document.querySelectorAll('td.result').forEach((td) => (rows[td.dataset.keys] = td));
+
+      // Shows, for each shortcut, whether noinspect blocked it. noinspect runs first (capture on window).
+      const NAMES = { KeyI: 'I', KeyJ: 'J', KeyC: 'C', KeyU: 'U' };
+      document.addEventListener('keydown', (event) => {
+        const letter = event.key === 'F12' ? 'F12' : NAMES[event.code];
+        if (!letter) return;
+        const parts = [];
+        if (event.ctrlKey) parts.push('Ctrl');
+        if (event.metaKey) parts.push('Cmd');
+        if (event.altKey) parts.push('Option');
+        if (event.shiftKey) parts.push('Shift');
+        parts.push(letter);
+        const row = rows[parts.join('+')];
+        if (!row) return;
+        row.textContent = event.defaultPrevented ? 'Blocked ✋' : 'Not blocked';
+        row.classList.toggle('blocked', event.defaultPrevented);
+      });
+
+      function setStatus(open) {
+        status.classList.toggle('open', open);
+        document.getElementById('status-text').textContent = open ? 'DevTools look open' : 'DevTools look closed';
+        document.getElementById('status-hint').textContent = open
+          ? form.elements.blur.checked
+            ? 'The page is blurred until you close them.'
+            : 'Turn on blur to hide the page while they are open.'
+          : 'Open them from the browser menu (⋮ or ☰ → More tools → Developer tools), docked to the side or bottom.';
+      }
+      function showSizes() {
+        document.getElementById('sizes').textContent =
+          `window ${outerWidth}×${outerHeight} · page ${innerWidth}×${innerHeight} · ` +
+          `gap ${outerWidth - innerWidth}×${outerHeight - innerHeight} px`;
+      }
+      addEventListener('resize', showSizes);
+      showSizes();
+
+      let off = () => {};
+      function apply() {
+        off();
+        const checked = Object.fromEntries([...form.elements].map((el) => [el.name, el.checked]));
+        const options = {};
+        if (!checked.keys) options.keys = false;
+        if (checked.contextmenu) options.contextmenu = true;
+        if (checked.blur) options.blur = true;
+        if (checked.message) options.message = 'Developer tools are disabled';
+        off = noinspect.protect({
+          ...options,
+          onOpen: () => setStatus(true),
+          onClose: () => setStatus(false),
+          onBlock: (shortcut) => record(shortcut),
+        });
+        setStatus(noinspect.looksOpen());
+        showCode(options);
+      }
+
+      function showCode(options) {
+        const entries = Object.entries(options);
+        document.getElementById('code-js').textContent =
+          "import { protect } from 'noinspect';\n\nprotect(" +
+          (entries.length
+            ? '{\n' + entries.map(([k, v]) => `  ${k}: ${JSON.stringify(v).replace(/"/g, "'")},`).join('\n') + '\n}'
+            : '') +
+          ');';
+        const attrs = entries.map(([k, v]) => (v === true ? `data-${k}` : `data-${k}="${v}"`));
+        document.getElementById('code-html').textContent =
+          `<script src="https://cdn.jsdelivr.net/npm/noinspect@1"` +
+          (attrs.length ? `\n  ${attrs.join('\n  ')}` : '') +
+          `><\/script>`;
+      }
+
+      function record(shortcut) {
+        if (log.querySelector('.muted')) log.innerHTML = '';
+        const item = document.createElement('li');
+        item.textContent = `${new Date().toLocaleTimeString()} · ${LABELS[shortcut]} blocked`;
+        log.prepend(item);
+      }
+
+      form.addEventListener('change', apply);
+      apply();
+    </script>
+  </body>
+</html>
