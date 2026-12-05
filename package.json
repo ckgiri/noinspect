@@ -1,0 +1,80 @@
+{
+  "name": "noinspect",
+  "version": "1.0.0",
+  "description": "Discourage opening browser DevTools: block F12, Ctrl+Shift+I and view-source shortcuts, and notice docked DevTools to blur the page or run your code. One script tag or one import; tiny, zero dependencies.",
+  "keywords": [
+    "devtools",
+    "disable-devtools",
+    "disable-f12",
+    "f12",
+    "inspect-element",
+    "disable-inspect",
+    "view-source",
+    "devtools-detect",
+    "detect-devtools",
+    "content-protection",
+    "anti-debug",
+    "wordpress"
+  ],
+  "homepage": "https://github.com/ckgiri/noinspect#readme",
+  "bugs": {
+    "url": "https://github.com/ckgiri/noinspect/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ckgiri/noinspect.git"
+  },
+  "funding": "https://github.com/sponsors/ckgiri",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "./dist/noinspect.global.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./global": "./dist/noinspect.global.js",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/noinspect.global.js",
+  "jsdelivr": "./dist/noinspect.global.js",
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.json && node scripts/build-global.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run build && node --test \"test/*.test.js\"",
+    "test:coverage": "npm run build && node --test --experimental-test-coverage --test-coverage-include=\"dist/**\" --test-coverage-lines=95 --test-coverage-branches=90 --test-coverage-functions=100 \"test/*.test.js\"",
+    "test:browser": "npm run build && node test/browser/run.mjs",
+    "size": "npm run build && node scripts/size.mjs",
+    "check:package": "npm run build && publint --strict && attw --pack . --profile esm-only --exclude-entrypoints global",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm run test:coverage && npm run size && npm run check:package",
+    "prepublishOnly": "npm run check"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@eslint/js": "^10.0.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "jsdom": "^31.0.1",
+    "playwright-core": "^1.65.2",
+    "prettier": "^3.10.2",
+    "publint": "^0.3.25",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

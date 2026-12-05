@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#4c0519"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.18" cy="0.25" r="0.6">
+      <stop offset="0" stop-color="#f43f5e" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".05"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+  <rect width="1280" height="640" fill="url(#glow)"/>
+
+  <g transform="translate(84 70) scale(3.3)">
+    <rect x="2" y="2" width="60" height="60" rx="14" fill="#be123c"/>
+    <circle cx="28" cy="28" r="12" fill="none" stroke="#fff" stroke-width="5"/>
+    <path d="M37 37l10 10" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+    <path d="M16 48L48 16" stroke="#be123c" stroke-width="10" stroke-linecap="round"/>
+    <path d="M16 48L48 16" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <g font-family="Figtree, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <text x="96" y="440" font-size="104" font-weight="800" letter-spacing="-2" fill="#fff">noinspect</text>
+    <text x="98" y="500" font-size="40" font-weight="600" fill="#ffe4e6">Discourage opening DevTools on your site</text>
+    <text x="98" y="566" font-size="27" font-weight="400" fill="#fda4af">F12 · Ctrl+Shift+I · view source · blur when DevTools open · 1.1 kB · one script tag</text>
+  </g>
+
+  <g font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="22" xml:space="preserve">
+    <rect x="640" y="78" width="590" height="250" rx="12" fill="#fff" fill-opacity=".07" stroke="#fff" stroke-opacity=".14"/>
+    <text x="664" y="122" fill="#fda4af">import <tspan fill="#fff">{ protect }</tspan> from <tspan fill="#fde68a">'noinspect'</tspan>;</text>
+    <text x="664" y="180" fill="#fff">protect();</text>
+    <text x="664" y="212" fill="#94a3b8">// F12, Ctrl+Shift+I, Ctrl+U do nothing</text>
+    <text x="664" y="270" fill="#fff">protect<tspan fill="#fda4af">({ blur: true })</tspan>;</text>
+    <text x="664" y="302" fill="#94a3b8">// blur the page while DevTools are open</text>
+  </g>
+</svg>
