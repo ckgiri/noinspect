@@ -61,7 +61,7 @@
     "check:package": "npm run build && publint --strict && attw --pack . --profile esm-only --exclude-entrypoints global",
     "check": "npm run lint && npm run format:check && npm run typecheck && npm run test:coverage && npm run size && npm run check:package",
     "prepublishOnly": "npm run check",
-    "demo": "npm run build && node scripts/demo.mjs"
+    "docs": "npm run build && node scripts/docs.mjs"
   },
   "publishConfig": {
     "access": "public"

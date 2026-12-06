@@ -288,3 +288,10 @@ describe('classic <script> build', () => {
     assert.equal(pressIn(win, { key: 'F12' }), true);
   });
 });
+
+describe('live demo', () => {
+  it('docs/ has the current classic build (run `npm run docs` after changing src/)', () => {
+    const docs = readFileSync(new URL('../docs/noinspect.global.js', import.meta.url), 'utf8');
+    assert.equal(docs, GLOBAL);
+  });
+});

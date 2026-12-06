@@ -14,7 +14,7 @@ Thanks for helping. Small, focused pull requests are the easiest to review.
 - `src/global.ts` is the classic `<script>` build, which reads options from `data-` attributes.
 - `test/noinspect.test.js` runs in jsdom: every option and branch, with window sizes set by hand, and the classic build.
 - `test/browser/run.mjs` runs in real Chromium and WebKit with Playwright: real key presses, right-click and window sizes.
-- `demo/index.html` is the live demo at https://ckgiri.github.io/noinspect/. `npm run demo` builds it into `_site/`; the Demo workflow publishes it on every push to main.
+- `docs/` is the live demo at https://ckgiri.github.io/noinspect/, served by GitHub Pages from the main branch. After changing `src/`, run `npm run docs` to update `docs/noinspect.global.js`; a test fails when it is out of date.
 - `scripts/size.mjs` fails the build if either file grows past its size limit.
 
 ## Setup
